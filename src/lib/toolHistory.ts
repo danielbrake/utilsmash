@@ -1,7 +1,7 @@
 // IndexedDB-backed per-tool history. Each entry is a small text blob keyed by
 // (slug, field). Used for "recent inputs" dropdowns.
 
-const DB = "devtools-history";
+const DB = "utilsmash-history";
 const STORE = "entries";
 const MAX_PER_KEY = 25;
 

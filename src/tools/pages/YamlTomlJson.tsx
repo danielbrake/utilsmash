@@ -12,9 +12,9 @@ import { Copy, ArrowLeftRight } from "lucide-react";
 type Fmt = "yaml" | "json" | "toml";
 
 const SAMPLES: Record<Fmt, string> = {
-  yaml: `name: devtools\nversion: 1\nfeatures:\n  - json\n  - regex\nconfig:\n  darkMode: true\n  limit: ~\n`,
-  json: `{\n  "name": "devtools",\n  "version": 1,\n  "features": ["json", "regex"],\n  "config": { "darkMode": true, "limit": null }\n}`,
-  toml: `name = "devtools"\nversion = 1\nfeatures = ["json", "regex"]\n\n[config]\ndarkMode = true\n`,
+  yaml: `name: utilsmash\nversion: 1\nfeatures:\n  - json\n  - regex\nconfig:\n  darkMode: true\n  limit: ~\n`,
+  json: `{\n  "name": "utilsmash",\n  "version": 1,\n  "features": ["json", "regex"],\n  "config": { "darkMode": true, "limit": null }\n}`,
+  toml: `name = "utilsmash"\nversion = 1\nfeatures = ["json", "regex"]\n\n[config]\ndarkMode = true\n`,
 };
 
 function parse(text: string, fmt: Fmt): unknown {

@@ -81,10 +81,13 @@ import {
   Cog,
   ChartArea,
   Activity,
+  Zap,
+  Folders,
   type LucideIcon,
 } from "lucide-react";
 
 export type ToolCategory =
+  | "API"
   | "Data"
   | "Text & Code"
   | "Web"
@@ -96,6 +99,8 @@ export type ToolCategory =
   | "Browser"
   | "Misc";
 
+export type ApiGroup = "Request" | "Spec" | "Inspect" | "Auth";
+
 export interface Tool {
   slug: string;
   title: string;
@@ -103,6 +108,7 @@ export interface Tool {
   category: ToolCategory;
   icon: LucideIcon;
   tags?: string[];
+  group?: ApiGroup;
   Component: LazyExoticComponent<ComponentType>;
 }
 
@@ -154,33 +160,40 @@ export const tools: Tool[] = [
   { slug: "whitespace", title: "Whitespace Normalizer", short: "Trim, BOM strip, tabs↔spaces, line endings.", category: "Text & Code", icon: Eraser, Component: lazy(() => import("./pages/Whitespace")) },
   { slug: "pluralize", title: "Pluralize / Singularize", short: "English heuristics with common irregulars.", category: "Text & Code", icon: WholeWord, Component: lazy(() => import("./pages/Pluralize")) },
 
+  // ─── API ───────────────────────────────────────────────────────────────
+  // Request
+  { slug: "api-workbench", title: "API Workbench", short: "Build, send, and assert real HTTP requests.", category: "API", group: "Request", icon: Zap, tags: ["postman", "http", "fetch", "rest"], Component: lazy(() => import("./pages/ApiWorkbench")) },
+  { slug: "api-collections", title: "API Collections", short: "Save requests, group them, and run with variables.", category: "API", group: "Request", icon: Folders, tags: ["postman", "collection", "environment"], Component: lazy(() => import("./pages/ApiCollections")) },
+  { slug: "curl", title: "cURL → fetch / Axios", short: "Convert curl to JS.", category: "API", group: "Request", icon: Terminal, Component: lazy(() => import("./pages/CurlConvert")) },
+  { slug: "ws", title: "WebSocket Tester", short: "Open a WS, send and receive.", category: "API", group: "Request", icon: Plug, Component: lazy(() => import("./pages/WebSocketTester")) },
+  { slug: "webhook", title: "Webhook Tester (Simulator)", short: "Simulate webhook requests offline.", category: "API", group: "Request", icon: Webhook, Component: lazy(() => import("./pages/WebhookTester")) },
+  { slug: "mock-api", title: "Local API Mock Server", short: "Simulate API responses locally.", category: "API", group: "Request", icon: Server, Component: lazy(() => import("./pages/MockApi")) },
+  // Spec
+  { slug: "openapi", title: "OpenAPI Viewer", short: "Browse an OpenAPI spec.", category: "API", group: "Spec", icon: BookOpen, Component: lazy(() => import("./pages/OpenApiViewer")) },
+  { slug: "openapi-mock", title: "OpenAPI Mock Generator", short: "Generate sample responses from schemas.", category: "API", group: "Spec", icon: Server, tags: ["swagger", "schema", "examples"], Component: lazy(() => import("./pages/OpenApiMock")) },
+  { slug: "openapi-snippets", title: "OpenAPI → Snippets", short: "Bulk-generate fetch / curl / axios calls.", category: "API", group: "Spec", icon: BookOpen, Component: lazy(() => import("./pages/OpenApiSnippets")) },
+  { slug: "openapi-diff", title: "OpenAPI Diff", short: "Compare two specs — added, removed, changed.", category: "API", group: "Spec", icon: DiffIcon, Component: lazy(() => import("./pages/OpenApiDiff")) },
+  { slug: "graphql", title: "GraphQL Playground Lite", short: "Format, validate, and package GraphQL requests.", category: "API", group: "Spec", icon: Braces, tags: ["gql", "query", "variables"], Component: lazy(() => import("./pages/GraphQlLite")) },
+  { slug: "graphql-schema", title: "GraphQL Schema Visualizer", short: "Browse types, interfaces, enums in SDL.", category: "API", group: "Spec", icon: Braces, tags: ["gql", "sdl"], Component: lazy(() => import("./pages/GraphQlSchema")) },
+  // Inspect
+  { slug: "api-format", title: "API Response Formatter", short: "Paste a JSON response and format it.", category: "API", group: "Inspect", icon: FileJson, Component: lazy(() => import("./pages/ApiFormatter")) },
+  { slug: "headers", title: "HTTP Header Explorer", short: "Paste headers, see what they mean.", category: "API", group: "Inspect", icon: FileSearch2, Component: lazy(() => import("./pages/HeaderExplorer")) },
+  { slug: "http-status", title: "HTTP Status Codes", short: "Searchable status code reference.", category: "API", group: "Inspect", icon: ListChecks, Component: lazy(() => import("./pages/HttpStatus")) },
+  { slug: "har", title: "HAR File Viewer", short: "Browse a saved network capture.", category: "API", group: "Inspect", icon: ScanLine, Component: lazy(() => import("./pages/HarViewer")) },
+  { slug: "url", title: "URL Parser & Query Editor", short: "Decompose, edit, rebuild a URL.", category: "API", group: "Inspect", icon: LinkIcon, Component: lazy(() => import("./pages/UrlParser")) },
+  { slug: "cookie", title: "Cookie Parser", short: "Decode Set-Cookie / Cookie headers, flag risks.", category: "API", group: "Inspect", icon: CookieIcon, Component: lazy(() => import("./pages/Cookie")) },
+  // Auth
+  { slug: "jwt", title: "JWT Decoder", short: "Decode JSON Web Tokens, offline.", category: "API", group: "Auth", icon: KeyRound, Component: lazy(() => import("./pages/JwtDecoder")) },
+  { slug: "jwt-verify", title: "JWT Verifier", short: "Verify HS256 JWT signatures locally.", category: "API", group: "Auth", icon: ShieldCheck, tags: ["jws", "signature", "hmac"], Component: lazy(() => import("./pages/JwtVerifier")) },
+  { slug: "jwt-sign", title: "JWT Signer", short: "Create signed JWTs (HS256 / RS256 / ES256).", category: "API", group: "Auth", icon: PenTool, tags: ["jws", "token"], Component: lazy(() => import("./pages/JwtSigner")) },
+  { slug: "jwt-jwk", title: "JWT / JWK Converter", short: "Convert public keys to JWK and thumbprints.", category: "API", group: "Auth", icon: Fingerprint, tags: ["pem", "jwk", "key"], Component: lazy(() => import("./pages/JwtJwkConverter")) },
+  { slug: "oauth", title: "OAuth 2.0 Flow Visualizer", short: "Walk through grant types.", category: "API", group: "Auth", icon: ShieldCheck, Component: lazy(() => import("./pages/OAuthFlow")) },
+  { slug: "oauth-pkce", title: "OAuth State / PKCE", short: "Generate state, verifier, S256 challenge.", category: "API", group: "Auth", icon: ShieldCheck, tags: ["oauth2", "pkce"], Component: lazy(() => import("./pages/OauthPkce")) },
+  { slug: "cert", title: "Certificate Inspector", short: "Inspect PEM X.509 certificates.", category: "API", group: "Auth", icon: ShieldEllipsis, tags: ["tls", "ssl", "x509", "pem"], Component: lazy(() => import("./pages/CertificateInspector")) },
+
   // ─── Web ───────────────────────────────────────────────────────────────
-  { slug: "jwt", title: "JWT Decoder", short: "Decode JSON Web Tokens, offline.", category: "Web", icon: KeyRound, Component: lazy(() => import("./pages/JwtDecoder")) },
-  { slug: "jwt-verify", title: "JWT Verifier", short: "Verify HS256 JWT signatures locally.", category: "Web", icon: ShieldCheck, tags: ["jws", "signature", "hmac"], Component: lazy(() => import("./pages/JwtVerifier")) },
-  { slug: "api-format", title: "API Response Formatter", short: "Paste a JSON response and format it.", category: "Web", icon: FileJson, Component: lazy(() => import("./pages/ApiFormatter")) },
-  { slug: "mock-api", title: "Local API Mock Server", short: "Simulate API responses locally.", category: "Web", icon: Server, Component: lazy(() => import("./pages/MockApi")) },
-  { slug: "openapi", title: "OpenAPI Viewer", short: "Browse an OpenAPI spec.", category: "Web", icon: BookOpen, Component: lazy(() => import("./pages/OpenApiViewer")) },
-  { slug: "openapi-mock", title: "OpenAPI Mock Generator", short: "Generate sample responses from schemas.", category: "Web", icon: Server, tags: ["swagger", "schema", "examples"], Component: lazy(() => import("./pages/OpenApiMock")) },
-  { slug: "graphql", title: "GraphQL Playground Lite", short: "Format, validate, and package GraphQL requests.", category: "Web", icon: Braces, tags: ["gql", "query", "variables"], Component: lazy(() => import("./pages/GraphQlLite")) },
-  { slug: "request", title: "Request Builder", short: "Build fetch, curl, and HTTPie snippets.", category: "Web", icon: Terminal, tags: ["http", "postman", "api"], Component: lazy(() => import("./pages/RequestBuilder")) },
-  { slug: "webhook", title: "Webhook Tester (Simulator)", short: "Simulate webhook requests offline.", category: "Web", icon: Webhook, Component: lazy(() => import("./pages/WebhookTester")) },
-  { slug: "http-status", title: "HTTP Status Codes", short: "Searchable status code reference.", category: "Web", icon: ListChecks, Component: lazy(() => import("./pages/HttpStatus")) },
-  { slug: "url", title: "URL Parser & Query Editor", short: "Decompose, edit, rebuild a URL.", category: "Web", icon: LinkIcon, Component: lazy(() => import("./pages/UrlParser")) },
-  { slug: "curl", title: "cURL → fetch / Axios", short: "Convert curl to JS.", category: "Web", icon: Terminal, Component: lazy(() => import("./pages/CurlConvert")) },
-  { slug: "headers", title: "HTTP Header Explorer", short: "Paste headers, see what they mean.", category: "Web", icon: FileSearch2, Component: lazy(() => import("./pages/HeaderExplorer")) },
-  { slug: "har", title: "HAR File Viewer", short: "Browse a saved network capture.", category: "Web", icon: ScanLine, Component: lazy(() => import("./pages/HarViewer")) },
-  { slug: "ws", title: "WebSocket Tester", short: "Open a WS, send and receive.", category: "Web", icon: Plug, Component: lazy(() => import("./pages/WebSocketTester")) },
-  { slug: "oauth", title: "OAuth 2.0 Flow Visualizer", short: "Walk through grant types.", category: "Web", icon: ShieldCheck, Component: lazy(() => import("./pages/OAuthFlow")) },
   { slug: "magic-bytes", title: "Mime / Magic-Byte Detector", short: "Detect file type from first bytes.", category: "Web", icon: Fingerprint, Component: lazy(() => import("./pages/MagicBytes")) },
-  { slug: "cert", title: "Certificate Inspector", short: "Inspect PEM X.509 certificates.", category: "Web", icon: ShieldEllipsis, tags: ["tls", "ssl", "x509", "pem"], Component: lazy(() => import("./pages/CertificateInspector")) },
   { slug: "html-sanitize", title: "HTML Sanitizer / Preview", short: "Sanitize HTML and preview safe output.", category: "Web", icon: FileCode, tags: ["xss", "dompurify"], Component: lazy(() => import("./pages/HtmlSanitizer")) },
-  { slug: "http-runner", title: "HTTP Request Runner", short: "Send real fetch requests (CORS-permitting).", category: "Web", icon: Network, Component: lazy(() => import("./pages/HttpRunner")) },
-  { slug: "openapi-snippets", title: "OpenAPI → Snippets", short: "Bulk-generate fetch / curl / axios calls.", category: "Web", icon: BookOpen, Component: lazy(() => import("./pages/OpenApiSnippets")) },
-  { slug: "openapi-diff", title: "OpenAPI Diff", short: "Compare two specs — added, removed, changed.", category: "Web", icon: DiffIcon, Component: lazy(() => import("./pages/OpenApiDiff")) },
-  { slug: "graphql-schema", title: "GraphQL Schema Visualizer", short: "Browse types, interfaces, enums in SDL.", category: "Web", icon: Braces, tags: ["gql", "sdl"], Component: lazy(() => import("./pages/GraphQlSchema")) },
-  { slug: "cookie", title: "Cookie Parser", short: "Decode Set-Cookie / Cookie headers, flag risks.", category: "Web", icon: CookieIcon, Component: lazy(() => import("./pages/Cookie")) },
-  { slug: "jwt-sign", title: "JWT Signer", short: "Create signed JWTs (HS256 / RS256 / ES256).", category: "Web", icon: PenTool, tags: ["jws", "token"], Component: lazy(() => import("./pages/JwtSigner")) },
-  { slug: "oauth-pkce", title: "OAuth State / PKCE", short: "Generate state, verifier, S256 challenge.", category: "Web", icon: ShieldCheck, tags: ["oauth2", "pkce"], Component: lazy(() => import("./pages/OauthPkce")) },
 
   // ─── Files ─────────────────────────────────────────────────────────────
   { slug: "file-search", title: "Local File Search", short: "Index and search files in-browser.", category: "Files", icon: Search, Component: lazy(() => import("./pages/FileSearch")) },
@@ -210,7 +223,6 @@ export const tools: Tool[] = [
 
   // ─── Crypto ────────────────────────────────────────────────────────────
   { slug: "keypair", title: "RSA / EC Keypair", short: "Generate keys via WebCrypto.", category: "Crypto", icon: ShieldEllipsis, Component: lazy(() => import("./pages/Keypair")) },
-  { slug: "jwt-jwk", title: "JWT / JWK Converter", short: "Convert public keys to JWK and thumbprints.", category: "Crypto", icon: Fingerprint, tags: ["pem", "jwk", "key"], Component: lazy(() => import("./pages/JwtJwkConverter")) },
   { slug: "password", title: "Password / Passphrase", short: "Strong passwords + entropy meter.", category: "Crypto", icon: Lock, Component: lazy(() => import("./pages/PasswordGen")) },
   { slug: "hmac", title: "HMAC Signer / Verifier", short: "Sign and verify HMAC digests.", category: "Crypto", icon: Fingerprint, Component: lazy(() => import("./pages/Hmac")) },
   { slug: "kdf", title: "Key Derivation", short: "PBKDF2 / HKDF via WebCrypto.", category: "Crypto", icon: ShieldQuestion, Component: lazy(() => import("./pages/Kdf")) },
@@ -236,14 +248,17 @@ export const tools: Tool[] = [
 export const toolsBySlug = Object.fromEntries(tools.map((t) => [t.slug, t]));
 
 export const categories: ToolCategory[] = [
+  "API",
   "Data",
   "Text & Code",
-  "Web",
   "Files",
   "Media",
   "Storage",
   "Time",
   "Crypto",
   "Browser",
+  "Web",
   "Misc",
 ];
+
+export const apiGroups: ApiGroup[] = ["Request", "Spec", "Inspect", "Auth"];

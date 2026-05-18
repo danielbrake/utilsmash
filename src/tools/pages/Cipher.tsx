@@ -56,7 +56,7 @@ function caesar(s: string, shift: number) {
 
 export default function Cipher() {
   const [mode, setMode] = useState<Cipher>("morse-encode");
-  const [text, setText] = useState("Hello, DevTools!");
+  const [text, setText] = useState("Hello, UtilSmash!");
   const [shift, setShift] = useState(3);
 
   const out = useMemo(() => {

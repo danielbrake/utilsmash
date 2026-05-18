@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const KEY = "devtools:theme";
+const KEY = "utilsmash:theme";
 type Theme = "dark" | "light";
 
 function getInitial(): Theme {

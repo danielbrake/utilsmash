@@ -10,7 +10,7 @@ import { ArrowLeftRight, Copy } from "lucide-react";
 
 const SAMPLE = `{
   // human-friendly JSON5
-  name: 'DevTools',
+  name: 'UtilSmash',
   features: ['json', 'jwt',],
   pi: 3.14, /* trailing comma OK */
 }`;

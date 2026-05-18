@@ -8,7 +8,7 @@ import { useDraft } from "@/lib/drafts";
 
 const SAMPLE = `{
   // loose config pasted from a wiki
-  name: 'DevTools',
+  name: 'UtilSmash',
   features: ['json', 'jwt', 'regex',],
   enabled: true,
 }`;

@@ -87,6 +87,23 @@
 .md-preview th, .md-preview td { border: 1px solid hsl(var(--border)); padding: 4px 8px; }
 .md-preview hr { border: 0; border-top: 1px solid hsl(var(--border)); margin: 1rem 0; }
 
+/* Tool documentation block */
+.prose-doc { color: hsl(var(--foreground)); }
+.prose-doc p { margin: 0.5rem 0; }
+.prose-doc h4 { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: hsl(var(--muted-foreground)); margin: 0.9rem 0 0.35rem; }
+.prose-doc ol, .prose-doc ul { padding-left: 1.25rem; margin: 0.25rem 0 0.5rem; }
+.prose-doc ol { list-style: decimal; }
+.prose-doc ul { list-style: disc; }
+.prose-doc li { margin: 0.15rem 0; }
+.prose-doc dl { display: grid; gap: 0.35rem; margin: 0.25rem 0 0.75rem; }
+.prose-doc dl > div { display: grid; grid-template-columns: minmax(7rem, 0.3fr) 1fr; gap: 0.75rem; border-bottom: 1px solid hsl(var(--border)); padding-bottom: 0.35rem; }
+.prose-doc dt { font-weight: 600; color: hsl(var(--foreground)); }
+.prose-doc dd { color: hsl(var(--muted-foreground)); }
+.prose-doc code { background: hsl(var(--muted)); padding: 1px 5px; border-radius: 4px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.85em; }
+.prose-doc a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 2px; }
+.prose-doc strong { font-weight: 600; }
+.beginner-guide { margin-bottom: 1rem; border-bottom: 1px solid hsl(var(--border)); padding-bottom: 0.75rem; }
+
 /* Subtle scrollbars */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 6px; }

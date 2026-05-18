@@ -1,5 +1,5 @@
-// Minimal stale-while-revalidate service worker for DevTools.
-const CACHE = "devtools-v1";
+// Minimal stale-while-revalidate service worker for UtilSmash.
+const CACHE = "utilsmash-v1";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

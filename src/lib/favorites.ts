@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
-const FAV_KEY = "devtools:favorites";
-const RECENT_KEY = "devtools:recent";
+const FAV_KEY = "utilsmash:favorites";
+const RECENT_KEY = "utilsmash:recent";
 const MAX_RECENT = 8;
 
 function read(key: string): string[] {

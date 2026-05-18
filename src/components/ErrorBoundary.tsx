@@ -12,7 +12,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
   }
 
   componentDidCatch(error: Error) {
-    if (typeof console !== "undefined") console.error("[DevTools] Tool crashed:", error);
+    if (typeof console !== "undefined") console.error("[UtilSmash] Tool crashed:", error);
   }
 
   reset = () => this.setState({ error: null });

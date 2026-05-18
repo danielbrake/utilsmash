@@ -8,7 +8,7 @@ import { useDraft } from "@/lib/drafts";
 import { ChevronRight, ChevronDown, Copy, Download } from "lucide-react";
 
 const SAMPLE = `{
-  "name": "devtools",
+  "name": "utilsmash",
   "version": 1,
   "features": ["json", "regex", "diff"],
   "config": { "darkMode": true, "limit": null }

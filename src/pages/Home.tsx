@@ -35,7 +35,7 @@ export default function Home() {
 
   return (
     <ToolShell
-      title="DevTools"
+      title="UtilSmash"
       description={`${tools.length} local-first utilities. Press ⌘/Ctrl + K for the command palette.`}
     >
       <div className="space-y-8">

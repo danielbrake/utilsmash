@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Wrench, Search, Star, Settings as SettingsIcon, Sun, Moon, Command } from "lucide-react";
-import { tools, categories, type ToolCategory } from "@/tools/registry";
+import { tools, categories, apiGroups, type ToolCategory, type ApiGroup } from "@/tools/registry";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { useFavorites } from "@/lib/favorites";
@@ -30,7 +30,7 @@ export function Sidebar() {
           <Wrench className="h-4 w-4" />
         </div>
         <div className="flex-1">
-          <div className="text-sm font-semibold">DevTools</div>
+          <div className="text-sm font-semibold">UtilSmash</div>
           <div className="text-[11px] text-muted-foreground">Local-first utilities</div>
         </div>
         <button
@@ -74,16 +74,36 @@ export function Sidebar() {
         {categories.map((cat) => {
           const items = grouped.get(cat) ?? [];
           if (items.length === 0) return null;
+          const groupedByApi = cat === "API" ? groupApiTools(items) : null;
           return (
             <div key={cat} className="mt-3">
               <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                 {cat}
               </div>
-              <ul className="space-y-0.5">
-                {items.map((t) => (
-                  <ToolLink key={t.slug} tool={t} isFav={isFav(t.slug)} onToggle={() => toggle(t.slug)} />
-                ))}
-              </ul>
+              {groupedByApi ? (
+                apiGroups.map((g) => {
+                  const sub = groupedByApi.get(g) ?? [];
+                  if (sub.length === 0) return null;
+                  return (
+                    <div key={g} className="mt-1">
+                      <div className="px-2 pt-0.5 text-[9px] font-medium uppercase tracking-wider text-muted-foreground/70">
+                        {g}
+                      </div>
+                      <ul className="space-y-0.5">
+                        {sub.map((t) => (
+                          <ToolLink key={t.slug} tool={t} isFav={isFav(t.slug)} onToggle={() => toggle(t.slug)} />
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })
+              ) : (
+                <ul className="space-y-0.5">
+                  {items.map((t) => (
+                    <ToolLink key={t.slug} tool={t} isFav={isFav(t.slug)} onToggle={() => toggle(t.slug)} />
+                  ))}
+                </ul>
+              )}
             </div>
           );
         })}
@@ -99,6 +119,18 @@ export function Sidebar() {
       </div>
     </aside>
   );
+}
+
+function groupApiTools(items: typeof tools) {
+  const out = new Map<ApiGroup, typeof tools>();
+  for (const g of apiGroups) out.set(g, []);
+  const ungrouped: typeof tools = [];
+  for (const t of items) {
+    if (t.group) out.get(t.group)!.push(t);
+    else ungrouped.push(t);
+  }
+  if (ungrouped.length) out.set("Request", [...(out.get("Request") ?? []), ...ungrouped]);
+  return out;
 }
 
 interface ToolLinkProps {

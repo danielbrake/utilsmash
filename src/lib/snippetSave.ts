@@ -1,7 +1,7 @@
 // Minimal API for stuffing arbitrary text into the Snippets IndexedDB store
 // from any tool, without coupling each tool to the Snippets internals.
 
-const DB = "devtools-snippets";
+const DB = "utilsmash-snippets";
 const STORE = "snippets";
 
 interface Snippet {

@@ -1,6 +1,7 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { ToolShell } from "@/components/ToolShell";
 import { useDraft } from "@/lib/drafts";
+import { consumeHandoff } from "@/lib/handoff";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
@@ -56,6 +57,14 @@ const CLS: Record<Change["kind"], string> = {
 export default function JsonStructDiff() {
   const [a, setA] = useDraft("json-diff", "a", A);
   const [b, setB] = useDraft("json-diff", "b", B);
+
+  useEffect(() => {
+    const h = consumeHandoff("json-diff");
+    if (!h) return;
+    if (h.field === "b") setB(h.value);
+    else setA(h.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const result = useMemo(() => {
     try {

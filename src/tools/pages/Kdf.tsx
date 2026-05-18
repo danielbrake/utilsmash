@@ -16,7 +16,7 @@ export default function Kdf() {
   const [algo, setAlgo] = useState<Algo>("PBKDF2");
   const [password, setPassword] = useState("correct horse battery staple");
   const [salt, setSalt] = useState("salty");
-  const [info, setInfo] = useState("app:devtools");
+  const [info, setInfo] = useState("app:utilsmash");
   const [iterations, setIterations] = useState(100_000);
   const [bits, setBits] = useState(256);
   const [hash, setHash] = useState<"SHA-256" | "SHA-512">("SHA-256");

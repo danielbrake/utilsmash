@@ -1,4 +1,4 @@
-# DevTools
+# UtilSmash
 
 A local-first suite of 105 developer utilities. Everything runs in the browser — no server, no telemetry, no data uploaded.
 
@@ -20,17 +20,26 @@ npm run preview       # preview the build
 npm run check:routes  # verify every registry slug has a matching page file
 ```
 
-## Tool categories (105 total)
+## Tool categories
+- **API (25)**
+  - *Request* — **API Workbench** (build, send, assert real HTTP requests), **API Collections** (save & run requests with environments), cURL→fetch/Axios, WebSocket, Webhook, Local Mock
+  - *Spec* — OpenAPI Viewer / Mock / Snippets / Diff, GraphQL Lite, GraphQL Schema
+  - *Inspect* — API Response Formatter, Header Explorer, HTTP Status, HAR Viewer, URL Parser, Cookie Parser
+  - *Auth* — JWT Decoder / Verifier / Signer / JWK, OAuth Flow, OAuth PKCE, Certificate Inspector
 - **Data (21)** — JSON Visualizer, JSON Repair, JSON5↔JSON, JSON Merge/Patch (7396/6902), JSON Structural Diff, JSON Schema Validator/Generator, JSON→TS/Zod, JSONPath, JSON Large Viewer, CSV→JSON, CSV↔Markdown, CSV Cleaner, TSV/Fixed-width, YAML↔JSON↔TOML, XML↔JSON+XPath, JSON↔SQL, SQL Formatter, Protobuf/Avro Viewer, Deduper, Spreadsheet Grid
 - **Text & Code (23)** — Regex, Find&Replace, Diff, Git Diff, Base64, UUID/Hash, Markdown, Log Analyzer, Cron Builder, Fake Data, Case, Number Base, Unicode, ASCII Box, Escape, String Stats, Lorem, Slug, Sort, Sample, Whitespace, Pluralize, Code Snippets
-- **Web (21)** — JWT Decoder/Signer/Verifier/JWK, API Formatter, Mock API, HTTP Runner, OpenAPI Viewer/Mock/Diff/Snippets, Webhook, GraphQL Lite/Schema, Request Builder, HTTP Status, URL, cURL→fetch, Header Explorer, HAR, WebSocket, OAuth Flow/PKCE, Cookie Parser, Magic Bytes, Cert Inspector, HTML Sanitizer
 - **Files (5)** — File Search, Env Compare, Bulk Renamer, ZIP Explorer, Folder Tree
 - **Media (4)** — Color, CSS Box, PDF Merger, PDF Annotator
 - **Storage (2)** — Code Snippets, IndexedDB Viewer
 - **Time (7)** — Timestamp, Duration, Cron From English, Working Days, TZ Planner, BPM Tap, RRULE
-- **Crypto (7)** — Keypair, Password, HMAC, KDF (PBKDF2/HKDF), AES-GCM, File Hash, TOTP/HOTP
+- **Crypto (6)** — Keypair, Password, HMAC, KDF (PBKDF2/HKDF), AES-GCM, File Hash, TOTP/HOTP
 - **Browser (5)** — Web Storage, Cookies, Cache Storage, Perf Info, WebRTC ICE
+- **Web (2)** — Magic Bytes, HTML Sanitizer
 - **Misc (4)** — QR, Barcode, Mermaid, Identicon, Ciphers
+
+## API Workbench & Collections (Postman-style workflow)
+- **Workbench** (`/tools/api-workbench`): method, URL with `{{var}}` substitution, params table, headers table, auth (None / Bearer / Basic / API-key), body editor (none / json / raw / form-data / form-urlencoded / GraphQL), pre-request script (`pm.variables.set`, `pm.headers.set`), assertions (status, headers, JSONPath, response time, body contains), response viewer with body / headers / assertions / request tabs, generated fetch / curl / HTTPie snippets, **Save to Collection**, **Diff response** handoff to JSON Structural Diff, **Import curl**.
+- **Collections** (`/tools/api-collections`): IndexedDB-backed collection tree (folders + requests), environment editor with per-var secret masking, one active environment at a time, **Import** Postman v2.1 / OpenAPI 3.0 / HAR / curl, **Export** Postman v2.1, **Runner** — pick a folder, optionally attach a CSV or JSON-array dataset for iteration, see per-request status / time / assertion grid.
 
 ## Power-ups
 - **⌘/Ctrl + K** — command palette with fuzzy search, recent tools, theme toggle

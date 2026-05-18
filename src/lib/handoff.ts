@@ -1,7 +1,7 @@
 // Pass payloads between tools. Source writes; target reads-and-clears.
 // Uses sessionStorage so it doesn't persist across tabs.
 
-const KEY = "devtools:handoff";
+const KEY = "utilsmash:handoff";
 
 export interface Handoff {
   toSlug: string;

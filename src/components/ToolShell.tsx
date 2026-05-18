@@ -1,5 +1,6 @@
-import { ReactNode, useState } from "react";
-import { Info, X } from "lucide-react";
+import { ReactNode, useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { Info, X, ChevronDown, ChevronRight, BookOpen } from "lucide-react";
 import { Button } from "./ui/button";
 
 interface ToolShellProps {
@@ -12,6 +13,7 @@ interface ToolShellProps {
 
 export function ToolShell({ title, description, about, actions, children }: ToolShellProps) {
   const [showAbout, setShowAbout] = useState(false);
+  const slug = useToolSlug();
 
   return (
     <div className="flex h-full flex-col">
@@ -44,9 +46,65 @@ export function ToolShell({ title, description, about, actions, children }: Tool
         </div>
       )}
 
-      <div className="flex-1 overflow-auto p-6">{children}</div>
+      <div className="flex-1 overflow-auto p-6">
+        {children}
+        {slug && <ToolDocsPanel slug={slug} />}
+      </div>
     </div>
   );
 }
 
-export { Button };
+function useToolSlug(): string | null {
+  const { pathname } = useLocation();
+  const m = pathname.match(/^\/tools\/([^/]+)/);
+  return m ? m[1] : null;
+}
+
+interface DocsModule {
+  docs: Record<string, () => ReactNode>;
+  BeginnerGuide?: (props: { slug: string }) => ReactNode;
+}
+
+function ToolDocsPanel({ slug }: { slug: string }) {
+  const [open, setOpen] = useState(false);
+  const [mod, setMod] = useState<DocsModule | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  useEffect(() => {
+    if (!open || mod || loadFailed) return;
+    import("@/tools/docs")
+      .then((m) => setMod(m as unknown as DocsModule))
+      .catch(() => setLoadFailed(true));
+  }, [open, mod, loadFailed]);
+
+  const entry = mod?.docs[slug];
+  const hasDocs = mod ? !!entry : true; // assume yes until proven otherwise
+
+  return (
+    <section className="mt-8 border-t pt-4">
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+      >
+        {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+        <BookOpen className="h-4 w-4" />
+        <span className="font-medium">Documentation &amp; tutorial</span>
+      </button>
+      {open && (
+        <div className="mt-2 rounded-md border bg-card/40 px-5 py-4 text-sm leading-relaxed">
+          {!mod && !loadFailed && <div className="text-muted-foreground">Loading…</div>}
+          {loadFailed && <div className="text-muted-foreground">Failed to load documentation.</div>}
+          {mod && !entry && (
+            <div className="text-muted-foreground">No documentation written for this tool yet.</div>
+          )}
+          {mod && entry && (
+            <div className="prose-doc">
+              {mod.BeginnerGuide && <mod.BeginnerGuide slug={slug} />}
+              {entry()}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

@@ -7,10 +7,10 @@ import { downloadText } from "@/lib/utils";
 import { Sun, Moon, Trash2, Download, Upload } from "lucide-react";
 
 const STORAGE_KEYS = [
-  "devtools:theme",
-  "devtools:favorites",
-  "devtools:recent",
-  "devtools:markdown",
+  "utilsmash:theme",
+  "utilsmash:favorites",
+  "utilsmash:recent",
+  "utilsmash:markdown",
 ];
 
 export default function Settings() {
@@ -19,7 +19,7 @@ export default function Settings() {
   const { recent } = useRecent();
 
   const clearAll = () => {
-    if (!confirm("Clear all DevTools local data (theme, favorites, recents, markdown draft)?")) return;
+    if (!confirm("Clear all UtilSmash local data (theme, favorites, recents, markdown draft)?")) return;
     for (const k of STORAGE_KEYS) localStorage.removeItem(k);
     location.reload();
   };
@@ -27,7 +27,7 @@ export default function Settings() {
   const exportData = () => {
     const data = Object.fromEntries(STORAGE_KEYS.map((key) => [key, localStorage.getItem(key)]));
     downloadText(
-      `devtools-backup-${new Date().toISOString().slice(0, 10)}.json`,
+      `utilsmash-backup-${new Date().toISOString().slice(0, 10)}.json`,
       JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), localStorage: data }, null, 2),
       "application/json"
     );
@@ -89,7 +89,7 @@ export default function Settings() {
           <Label>Local data</Label>
           <div className="mt-2 rounded-md border bg-card p-3 text-sm">
             <p className="mb-3 text-muted-foreground">
-              DevTools stores preferences and a few drafts in localStorage. Snippets (Code Snippet Organizer) live in IndexedDB and persist independently.
+              UtilSmash stores preferences and a few drafts in localStorage. Snippets (Code Snippet Organizer) live in IndexedDB and persist independently.
             </p>
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" onClick={exportData}>

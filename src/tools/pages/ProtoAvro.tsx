@@ -8,7 +8,7 @@ import { useDraft } from "@/lib/drafts";
 
 const PROTO = `syntax = "proto3";
 
-package devtools;
+package utilsmash;
 
 message User {
   int64 id = 1;
@@ -25,7 +25,7 @@ message Profile {
 const AVRO = `{
   "type": "record",
   "name": "User",
-  "namespace": "devtools",
+  "namespace": "utilsmash",
   "fields": [
     { "name": "id", "type": "long" },
     { "name": "name", "type": "string" },

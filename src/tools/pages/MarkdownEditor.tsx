@@ -5,9 +5,9 @@ import { ToolShell } from "@/components/ToolShell";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
-const STORAGE = "devtools:markdown";
+const STORAGE = "utilsmash:markdown";
 
-const DEFAULT = `# Hello, DevTools
+const DEFAULT = `# Hello, UtilSmash
 
 This editor renders Markdown in real time.
 

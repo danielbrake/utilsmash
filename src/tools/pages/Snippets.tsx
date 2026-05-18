@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { copyToClipboard } from "@/lib/utils";
 import { Copy, Plus, Trash2 } from "lucide-react";
 
-const DB = "devtools-snippets";
+const DB = "utilsmash-snippets";
 const STORE = "snippets";
 
 interface Snippet {
@@ -106,7 +106,7 @@ export default function Snippets() {
       description="Snippets are stored locally in IndexedDB."
       about={
         <>
-          Persisted in IndexedDB (database <code>devtools-snippets</code>). The Settings page export/restore covers
+          Persisted in IndexedDB (database <code>utilsmash-snippets</code>). The Settings page export/restore covers
           localStorage but <em>not</em> IndexedDB — back snippets up separately if they matter. Use the IndexedDB
           Viewer tool to inspect the raw store.
         </>

@@ -38,7 +38,7 @@ function box(text: string, style: Style, padding: number): string {
 }
 
 export default function AsciiArt() {
-  const [text, setText] = useDraft("ascii-box", "input", "Hello,\nDevTools!");
+  const [text, setText] = useDraft("ascii-box", "input", "Hello,\nUtilSmash!");
   const [style, setStyle] = useState<Style>("single");
   const [padding, setPadding] = useState(1);
 

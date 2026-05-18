@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const PREFIX = "devtools:draft:";
+const PREFIX = "utilsmash:draft:";
 const MAX_LEN = 200_000;
 
 export function useDraft(slug: string, field: string, initial: string) {
