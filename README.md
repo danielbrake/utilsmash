@@ -38,8 +38,16 @@ npm run check:routes  # verify every registry slug has a matching page file
 - **Misc (4)** — QR, Barcode, Mermaid, Identicon, Ciphers
 
 ## API Workbench & Collections (Postman-style workflow)
-- **Workbench** (`/tools/api-workbench`): method, URL with `{{var}}` substitution, params table, headers table, auth (None / Bearer / Basic / API-key), body editor (none / json / raw / form-data / form-urlencoded / GraphQL), pre-request script (`pm.variables.set`, `pm.headers.set`), assertions (status, headers, JSONPath, response time, body contains), response viewer with body / headers / assertions / request tabs, generated fetch / curl / HTTPie snippets, **Save to Collection**, **Diff response** handoff to JSON Structural Diff, **Import curl**.
+- **Workbench** (`/tools/api-workbench`): method, URL with `{{var}}` substitution, params table, headers table, auth (None / Bearer / Basic / API-key), body editor (none / json / raw / form-data / form-urlencoded / GraphQL), constrained pre-request actions (`pm.variables.set`, `pm.headers.set`, `console.log`), assertions (status, headers, JSONPath, response time, body contains), response viewer with body / headers / assertions / request tabs, generated fetch / curl / HTTPie snippets, **Save to Collection**, **Diff response** handoff to JSON Structural Diff, **Import curl**.
 - **Collections** (`/tools/api-collections`): IndexedDB-backed collection tree (folders + requests), environment editor with per-var secret masking, one active environment at a time, **Import** Postman v2.1 / OpenAPI 3.0 / HAR / curl, **Export** Postman v2.1, **Runner** — pick a folder, optionally attach a CSV or JSON-array dataset for iteration, see per-request status / time / assertion grid.
+
+## Privacy and security
+UtilSmash is local-first: tools run in the browser and do not upload data to a UtilSmash backend. Some tools persist drafts, history, snippets, API collections, or environments in localStorage / IndexedDB for the current browser profile. Treat that storage as convenient browser state, not a password manager or vault.
+
+API Workbench pre-scripts use a constrained parser rather than arbitrary JavaScript evaluation. Imported collections, curl commands, and HAR files may still contain auth headers, cookies, or request bodies, so review them before running or sharing them.
+
+## License
+MIT. See [LICENSE](./LICENSE).
 
 ## Power-ups
 - **⌘/Ctrl + K** — command palette with fuzzy search, recent tools, theme toggle

@@ -25,11 +25,23 @@ function greet(name: string) {
 > Tip: your text is auto-saved to localStorage.
 `;
 
+function readDraft(): string {
+  try {
+    return localStorage.getItem(STORAGE) ?? DEFAULT;
+  } catch {
+    return DEFAULT;
+  }
+}
+
 export default function MarkdownEditor() {
-  const [text, setText] = useState<string>(() => localStorage.getItem(STORAGE) ?? DEFAULT);
+  const [text, setText] = useState<string>(readDraft);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE, text);
+    try {
+      localStorage.setItem(STORAGE, text);
+    } catch {
+      // Storage can be unavailable in private or locked-down browser contexts.
+    }
   }, [text]);
 
   const html = useMemo(() => {

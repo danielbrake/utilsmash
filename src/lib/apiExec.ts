@@ -88,11 +88,11 @@ function buildUrl(base: string, params: [string, string][]): string {
   return `${subbed}${sep}${qs}`;
 }
 
-// Tiny Postman-like sandbox. The script may:
+// Tiny Postman-like pre-script parser. This intentionally supports a small declarative subset.
 //   pm.variables.set(k, v) — add an ad-hoc var for this run
 //   pm.env.set(k, v)       — alias for variables.set
 //   pm.headers.set(k, v)   — add/override a request header
-// Anything else is a no-op surfaced as a script error.
+// Unsupported statements fail closed with a script error.
 export interface ScriptContext {
   extraVars: VarMap;
   extraHeaders: [string, string][];
@@ -100,18 +100,135 @@ export interface ScriptContext {
   error: string | null;
 }
 
+function stripLineComment(line: string): string {
+  let quote: string | null = null;
+  let escaped = false;
+  for (let i = 0; i < line.length - 1; i++) {
+    const c = line[i];
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+    if (c === "\\") {
+      escaped = true;
+      continue;
+    }
+    if (quote) {
+      if (c === quote) quote = null;
+      continue;
+    }
+    if (c === "\"" || c === "'" || c === "`") {
+      quote = c;
+      continue;
+    }
+    if (c === "/" && line[i + 1] === "/") return line.slice(0, i);
+  }
+  return line;
+}
+
+function splitArgs(raw: string): string[] {
+  const out: string[] = [];
+  let buf = "";
+  let quote: string | null = null;
+  let escaped = false;
+  let depth = 0;
+  for (const c of raw) {
+    if (escaped) {
+      buf += c;
+      escaped = false;
+      continue;
+    }
+    if (c === "\\") {
+      buf += c;
+      escaped = true;
+      continue;
+    }
+    if (quote) {
+      buf += c;
+      if (c === quote) quote = null;
+      continue;
+    }
+    if (c === "\"" || c === "'" || c === "`") {
+      quote = c;
+      buf += c;
+      continue;
+    }
+    if (c === "(") depth++;
+    if (c === ")") depth--;
+    if (c === "," && depth === 0) {
+      out.push(buf.trim());
+      buf = "";
+      continue;
+    }
+    buf += c;
+  }
+  if (quote || depth !== 0) throw new Error("Unclosed expression");
+  if (buf.trim()) out.push(buf.trim());
+  return out;
+}
+
+function parseQuoted(expr: string): string | null {
+  if (expr.length < 2) return null;
+  const q = expr[0];
+  if ((q !== "\"" && q !== "'" && q !== "`") || expr[expr.length - 1] !== q) return null;
+  const body = expr.slice(1, -1);
+  if (q === "\"") return JSON.parse(expr) as string;
+  return body.replace(/\\([\\'`"nrt])/g, (_, c: string) => {
+    if (c === "n") return "\n";
+    if (c === "r") return "\r";
+    if (c === "t") return "\t";
+    return c;
+  });
+}
+
+function evalPreScriptValue(expr: string, vars: VarMap, ctx: ScriptContext): string {
+  const quoted = parseQuoted(expr);
+  if (quoted !== null) return quoted;
+  if (/^-?\d+(\.\d+)?$/.test(expr)) return expr;
+  if (expr === "true" || expr === "false" || expr === "null") return expr;
+  if (expr === "Date.now()" || expr === "String(Date.now())") return String(Date.now());
+  if (expr === "crypto.randomUUID()") return crypto.randomUUID();
+
+  const getMatch = expr.match(/^pm\.(?:variables|env)\.get\((.*)\)$/);
+  if (getMatch) {
+    const args = splitArgs(getMatch[1]);
+    if (args.length !== 1) throw new Error(`Expected 1 argument in ${expr}`);
+    const key = evalPreScriptValue(args[0], vars, ctx);
+    return ctx.extraVars[key] ?? vars[key] ?? "";
+  }
+
+  throw new Error(`Unsupported value expression: ${expr}`);
+}
+
 export function runPreScript(script: string, vars: VarMap): ScriptContext {
   const ctx: ScriptContext = { extraVars: {}, extraHeaders: [], log: [], error: null };
   if (!script.trim()) return ctx;
-  const pm = {
-    variables: { set: (k: string, v: unknown) => { ctx.extraVars[k] = String(v); }, get: (k: string) => vars[k] ?? ctx.extraVars[k] },
-    env: { set: (k: string, v: unknown) => { ctx.extraVars[k] = String(v); }, get: (k: string) => vars[k] ?? ctx.extraVars[k] },
-    headers: { set: (k: string, v: unknown) => { ctx.extraHeaders.push([k, String(v)]); } },
-  };
-  const console = { log: (...args: unknown[]) => { ctx.log.push(args.map(String).join(" ")); } };
   try {
-    // eslint-disable-next-line no-new-func
-    new Function("pm", "console", script)(pm, console);
+    const statements = script
+      .split(/\r?\n/)
+      .map((line) => stripLineComment(line).trim().replace(/;$/, ""))
+      .filter(Boolean);
+
+    for (const stmt of statements) {
+      const call = stmt.match(/^(pm\.(?:variables|env|headers)\.set|console\.log)\((.*)\)$/);
+      if (!call) throw new Error(`Unsupported pre-script statement: ${stmt}`);
+
+      const [, fn, rawArgs] = call;
+      const args = splitArgs(rawArgs);
+
+      if (fn === "console.log") {
+        ctx.log.push(args.map((arg) => evalPreScriptValue(arg, vars, ctx)).join(" "));
+        continue;
+      }
+
+      if (args.length !== 2) throw new Error(`${fn} expects 2 arguments`);
+      const key = evalPreScriptValue(args[0], vars, ctx);
+      const value = evalPreScriptValue(args[1], vars, ctx);
+      if (!key) throw new Error(`${fn} key must not be empty`);
+
+      if (fn === "pm.headers.set") ctx.extraHeaders.push([key, value]);
+      else ctx.extraVars[key] = value;
+    }
   } catch (e) {
     ctx.error = e instanceof Error ? e.message : "Script error";
   }

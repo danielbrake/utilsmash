@@ -9,6 +9,7 @@ dist/
 .claude/
 .vscode/
 .idea/
+*.code-workspace
 
 # Logs
 *.log

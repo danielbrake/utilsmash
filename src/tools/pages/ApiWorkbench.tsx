@@ -624,8 +624,8 @@ export default function ApiWorkbench() {
           <TabsContent value="pre">
             <div className="space-y-2">
               <div className="text-xs text-muted-foreground">
-                Runs before each request. Available globals: <code>pm.variables.set(k, v)</code>, <code>pm.headers.set(k, v)</code>, <code>console.log()</code>.
-                Sync code only. Errors abort the request.
+                Runs before each request. Supported calls: <code>pm.variables.set(k, v)</code>, <code>pm.headers.set(k, v)</code>, <code>console.log()</code>.
+                Values can be quoted strings, <code>Date.now()</code>, <code>crypto.randomUUID()</code>, or <code>pm.variables.get(k)</code>. Errors abort the request.
               </div>
               <Textarea
                 value={spec.preScript}
